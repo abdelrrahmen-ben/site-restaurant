@@ -68,7 +68,7 @@ function scene(y) {
   const X = r[2] * .47, Y = r[3] * mix(.68, .6, b), avance = 1.04 + nb('--m-scene-avance') * ss(0, .8, p); let W = 0;
   PL.forEach(q => { W = Math.max(W, q.w * r[2] * 1.03, q.w * (r[3] - Y) / ((1 - q.cy) * q.r), q.w * Y / (q.cy * q.r), q.w * X / q.cx, q.w * (r[2] - X) / (1 - q.cx)); }); W *= avance;
   const o = [1, ss(.40, .44, p), ss(.59, .63, p)];
-  F.forEach((f, i) => { const q = PL[i], w = W / q.w; f.style.transform = `translate(${(X - q.cx * w).toFixed(2)}px,${(Y - q.cy * w * q.r).toFixed(2)}px) scale(${(w / 1000).toFixed(5)})`; f.style.opacity = o[i]; });
+  F.forEach((f, i) => { const q = PL[i], w = W / q.w; f.style.transform = `translate(${(X - q.cx * w).toFixed(2)}px,${(Y - q.cy * w * q.r).toFixed(2)}px) scale(${(w / 1000).toFixed(5)})`; f.style.opacity = f.naturalWidth ? o[i] : 0; }); /* photo pas encore reçue : la précédente reste */
   const l = 1 - ss(.02, .08, p); voir(lead, l); lead.style.transform = desk ? 'translateY(-50%)' : '';
   caps.forEach((c, i) => { const s = .19 + i * .195, q = ss(s, s + .035, p) * (1 - ss(s + .165, s + .195, p)); voir(c, q); c.style.transform = `translateY(${desk ? '-50%' : '0'})`; });
   const e = ss(.88, .96, p); voir(fin, e); scrim.style.opacity = (e * .92).toFixed(3);
@@ -89,7 +89,9 @@ function dock() {
   const fige = G && geste && bouge() && scrollY > G.st + G.sl * .9 && scrollY < G.st + G.sl + G.vh * .5;
   dockEl.classList.toggle('in', (!hero || scrollY > innerHeight * .6) && !fige);
 }
-addEventListener('scroll', () => { if (hero) relance(); dock(); }, { passive: true });
+const charger = () => { if (inv && scrollY > 0) inv.classList.add('pret'); };
+F.forEach(f => f.addEventListener('load', () => relance()));
+addEventListener('scroll', () => { charger(); if (hero) relance(); dock(); }, { passive: true });
 let largeur = innerWidth;
 addEventListener('resize', () => { if (innerWidth === largeur && matchMedia('(pointer:coarse)').matches) return; largeur = innerWidth; mesure(); relance(); dock(); });
 
@@ -184,10 +186,13 @@ if (form) {
     heure: v => v ? '' : 'Choisissez une heure.',
     couverts: v => v ? '' : 'Indiquez le nombre de couverts.',
     nom: v => v.trim() ? '' : 'Indiquez le nom de la réservation.',
-    contact: v => { v = v.trim(); if (!v) return 'Indiquez un téléphone ou un email.'; if (v.includes('@')) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : "Il manque la fin de l'adresse. Exemple : nom@domaine.fr"; return /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 10 ? '' : 'Ce numéro semble incomplet. Exemple : 06 12 34 56 78'; }
+    contact: v => { v = v.trim(); if (!v) return 'Indiquez un téléphone ou un email.'; if (v.includes('@')) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : "Il manque la fin de l'adresse. Exemple : nom@domaine.fr"; return /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 10 ? '' : 'Ce numéro semble incomplet. Exemple : 06 12 34 56 78'; },
+    /* donnée de santé : accord demandé seulement si une allergie est écrite */
+    accord_allergies: (v, c) => !C('allergies').value.trim() || c.checked ? '' : 'Cochez la case, ou videz le champ Allergies.'
   };
-  const verifie = n => { const c = C(n), m = regles[n](c.value), e = $('#e-' + n); e.textContent = m; e.hidden = !m; m ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'); return !m; };
+  const verifie = n => { const c = C(n), m = regles[n](c.value, c), e = $('#e-' + n); e.textContent = m; e.hidden = !m; m ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'); return !m; };
   Object.keys(regles).forEach(n => C(n).addEventListener('input', () => { if (C(n).hasAttribute('aria-invalid')) verifie(n); }));
+  C('allergies').addEventListener('input', () => { const vide = !C('allergies').value.trim(); $('#accord').hidden = vide; if (vide) { C('accord_allergies').checked = false; verifie('accord_allergies'); } });
   const dit = (type, titre, id) => { avis.className = 'avis-form' + (type === 'info' ? ' info' : ''); $('strong', avis).textContent = titre; $$('[data-pour]', avis).forEach(p => p.hidden = p.dataset.pour !== id); avis.hidden = false; avis.focus(); };
   const fige = oui => { [...form.elements].forEach(e => { if (e !== btn) e.disabled = oui; }); btn.setAttribute('aria-disabled', oui); btn.textContent = oui ? 'Envoi en cours…' : envoyer; };
   let enCours = false;
@@ -215,6 +220,6 @@ if (form) {
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) root.classList.remove('anime', 'ouvre', 'guette'); else if (root.dataset.motion !== 'aucun') { location.reload(); return; } document.getAnimations().forEach(a => a.cancel()); [hero, win, inv, lead, fin, roomI, col, tr, ...F, ...caps].forEach(x => x && x.removeAttribute('style')); if (mon) mon.textContent = MOIS[M]; mesure(); dock(); });
 
 document.addEventListener('touchstart', () => {}, { passive: true }); /* active :active sur iPhone */
-mesure(); cur = scrollY; if (hero && bouge()) dessine(cur); dock();
+mesure(); charger(); cur = scrollY; if (hero && bouge()) dessine(cur); dock();
 document.fonts.ready.then(() => { mesure(); relance(); }); addEventListener('load', () => { mesure(); relance(); dock(); });
 })();

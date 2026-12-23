@@ -20,6 +20,7 @@ Ouvrir `public/index.html` d'un double-clic ne marche pas : il faut passer par c
 
 ### 1. Nom et coordonnées : `site.js`
 Changer le nom, la ville, l'adresse, le téléphone (deux formats : lisible et `+33…`), l'email, les horaires, le SIRET et le médiateur. Pour un vrai restaurant :
+- mettre `"indexation": true`, sinon Google n'affichera pas le site ;
 - mettre `"demonstration": false` : les mentions « restaurant fictif » disparaissent de l'en-tête et du pied des pages ;
 - retirer aussi les notes de fiction écrites dans les textes : `adresse.note` dans `site.js`, `lieu.note` et `infos.accesNote` dans `contenu/textes.json`, `origineViandes` dans `contenu/carte/plats.json`, et le premier paragraphe de `contenu/mentions-legales.md` ;
 - remplacer tous les `[À COMPLÉTER : …]` (rechercher ce texte dans `site.js` et `contenu/`).

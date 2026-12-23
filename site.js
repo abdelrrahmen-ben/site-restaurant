@@ -18,7 +18,7 @@ const SITE = {
   // Vide = pas d'adresse canonique, pas de plan de site.
   "url": "",
   // false = demander à Google de ne pas afficher le site.
-  "indexation": true,
+  "indexation": false,
 
   "telephone": "05 36 49 12 34",
   "telephoneLien": "+33536491234",

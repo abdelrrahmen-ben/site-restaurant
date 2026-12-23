@@ -24,6 +24,12 @@ Choix : **le v6 fait foi** pour couleurs, polices, thèmes, plats, textes et mou
 - Mouvement réduit, sans JavaScript, ou script en panne : la scène devient une section normale, tout est lisible.
 - Passage de page : `@view-transition`. Sans prise en charge par le navigateur, la page change normalement.
 
+## Améliorations acceptées le 23/12/2026 (écarts avec la maquette)
+- Allergies : une case d'accord apparaît dès que le champ est rempli. Donnée de santé, accord explicite obligatoire (RGPD, article 9).
+- Moteurs de recherche : `"indexation": false` dans `site.js`. Le site reste ouvert par lien, depuis le portfolio par exemple. Pour un vrai restaurant, remettre `true`.
+- Carré d'agneau : « panais fumé » remplace « aubergine fumée », hors saison en décembre. La photo ne change pas.
+- Accueil : les photos 2 et 3 de la scène se chargent au premier défilement (530 Ko au départ avant, 259 Ko après). Si l'une manque, la précédente reste affichée.
+
 ## Contrôles du 23/12/2026
 - Intensités `sobre`, `expressif` et `aucun` générées et testées en 390 et 1440 : aucune erreur, aucun débordement.
 - Tests faits sous Chromium. Safari et Firefox ne sont pas testés.

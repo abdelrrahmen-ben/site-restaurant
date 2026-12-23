@@ -259,6 +259,7 @@ def reserver():
 <div class="champ"><label for="contact">Téléphone ou email</label><input id="contact" name="contact" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" required aria-describedby="e-contact">{err("contact")}</div></div>
 <div class="champ"><label for="remarques">Remarques (facultatif)</label><textarea id="remarques" name="remarques" rows="3" maxlength="600"></textarea></div>
 <div class="champ"><label for="allergies">Allergies (facultatif)</label><input id="allergies" name="allergies" maxlength="300" autocomplete="off"></div>
+<div class="accord" id="accord" hidden><label for="accord_allergies"><input type="checkbox" id="accord_allergies" name="accord_allergies" value="oui" aria-describedby="e-accord_allergies"><span>{t("J'accepte que mes allergies soient transmises à la cuisine.")}</span></label>{err("accord_allergies")}</div>
 <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
 <p class="petit">{t("Vos données servent uniquement à traiter cette réservation. Les allergies sont transmises à la cuisine.")} <a href="/confidentialite">Confidentialité</a></p>
 <button class="btn" type="submit" disabled>Envoyer la demande</button>{note}</form>
@@ -269,7 +270,7 @@ def reserver():
 def lieu():
     x = T['lieu']
     o = [f'<section class="lh"><h1>{t(x["titre"])}</h1><p>{t(x["intro"])}</p>' + (f'<p class="nt0">{t(x["note"])}</p>' if x.get('note') else '') + '</section>',
-         f'<div class="wide">{img(x["image"], "100vw", lazy=False)}</div>',
+         f'''<div class="wide">{img(x["image"], "100vw", lazy=False, attrs=' fetchpriority="high"')}</div>''',
          '<dl class="facts">' + ''.join(f'<div><dt>{t(l)}</dt><dd>{t(c)}</dd></div>' for c, l in x['chiffres']) + '</dl>']
     for i, b in enumerate(x['blocs']):
         c = 'bl' + (' sombre' if b.get('sombre') else ' inverse' if i % 2 else '')
@@ -434,6 +435,7 @@ def entetes(pages):
     e = SITE['reservation']['endpoint']
     o = (' ' + '{0.scheme}://{0.netloc}'.format(urlparse(e))) if e else ''
     csp = '; '.join(["default-src 'none'", "script-src 'self' " + ' '.join(sorted(empreintes)), "style-src 'self'", "img-src 'self'", "font-src 'self'", f"connect-src 'self'{o}", "form-action 'self'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'", "manifest-src 'self'", 'upgrade-insecure-requests'])
+    robots = '' if SITE['indexation'] else '\n  X-Robots-Tag: noindex'
     return f'''# Généré par outils/build.py : ne pas modifier à la main.
 /*
   Content-Security-Policy: {csp}
@@ -441,7 +443,7 @@ def entetes(pages):
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
-  Strict-Transport-Security: max-age=63072000
+  Strict-Transport-Security: max-age=63072000{robots}
 
 /css/*
   Cache-Control: public, max-age=31536000, immutable

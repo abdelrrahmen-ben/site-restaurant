@@ -27,7 +27,7 @@
     "platVedette": "huitres",
     "suite": { "titre": "Le reste de la carte", "lien": "Voir les dix plats", "plats": ["ris", "carottes", "lieu", "agneau", "risotto", "brulee", "tarte", "fondant"] },
     "salle": "salle",
-    "four": { "image": "four", "titre": "Le four est allumé dès le matin", "texte": "Du bois de chêne, une braise lente. L'agneau, les carottes et les aubergines y passent avant d'arriver à table.", "lien": "Le lieu et l'équipe" },
+    "four": { "image": "four", "titre": "Le four est allumé dès le matin", "texte": "Du bois de chêne, une braise lente. L'agneau, les carottes et les panais y passent avant d'arriver à table.", "lien": "Le lieu et l'équipe" },
     "reserver": "Une table pour deux jeudi soir ?"
   },
   "carte": {

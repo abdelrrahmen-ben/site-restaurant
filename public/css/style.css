@@ -96,6 +96,8 @@ button{font:inherit;color:inherit;touch-action:manipulation}a{touch-action:manip
 .anime .win{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0;transform-origin:0 0;will-change:transform}
 .anime .inv{transform-origin:0 0}
 .anime .inv img,.anime .inv img:not(.f3){display:block;position:absolute;left:0;top:0;width:1000px;max-width:none;height:auto;transform-origin:0 0;will-change:transform,opacity}
+/* photos 2 et 3 : non affichées, donc non chargées, jusqu'au premier défilement */
+.anime .inv:not(.pret) .f2,.anime .inv:not(.pret) .f3{display:none}
 .anime .scrim{display:block;position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,var(--night));opacity:0}
 .anime .cn{display:block;position:absolute;left:0;top:0;width:24px;height:24px;will-change:transform;pointer-events:none;overflow:visible}.cn path{fill:var(--night)}
 .anime .lead,.anime .cap,.anime .fin{position:absolute;left:var(--g);right:var(--g)}
@@ -169,6 +171,7 @@ html:not(.js) .gn,html:not(.js) .track{display:none}
 .champ select{background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 .champ input:disabled,.champ select:disabled,.champ textarea:disabled{opacity:1;color:var(--soft);-webkit-text-fill-color:var(--soft);background-color:var(--bg)}
 .champ [aria-invalid=true]{border:2px solid var(--err)}.erreur{font-size:var(--t-petit);font-weight:600;color:var(--err)}
+.accord label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:var(--t-petit);cursor:pointer}.accord input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .res form .petit{color:var(--soft)}.res form .btn[aria-disabled=true]{cursor:progress}
 .avis-form{border:2px solid var(--err);border-radius:var(--r-champ);background:var(--surf);padding:16px 18px;display:flex;flex-direction:column;gap:6px}.avis-form.info{border-color:var(--field)}.avis-form strong{font:400 22px/1.2 var(--police-titre)}

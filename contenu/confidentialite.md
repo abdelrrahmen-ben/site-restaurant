@@ -10,7 +10,7 @@ Données demandées : date, heure, nombre de couverts, nom, téléphone ou email
 Elles servent uniquement à traiter votre demande de réservation. Base légale : les mesures prises à votre demande avant un contrat (article 6.1.b du RGPD).
 
 ## Allergies
-Une allergie est une donnée de santé. Ne l'indiquez que si vous le souhaitez : elle sert seulement à préparer votre repas. Vous pouvez aussi la dire par téléphone ou sur place.
+Une allergie est une donnée de santé. Ne l'indiquez que si vous le souhaitez : elle sert seulement à préparer votre repas. Base légale : votre accord explicite, donné en cochant la case du formulaire (article 9.2.a du RGPD). Vous pouvez le retirer à tout moment, en nous écrivant ou par téléphone. Vous pouvez aussi la dire par téléphone ou sur place.
 
 ## Destinataires
 L'équipe de salle et la cuisine du restaurant.
