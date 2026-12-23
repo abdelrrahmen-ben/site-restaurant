@@ -30,6 +30,13 @@ Choix : **le v6 fait foi** pour couleurs, polices, thèmes, plats, textes et mou
 - Carré d'agneau : « panais fumé » remplace « aubergine fumée », hors saison en décembre. La photo ne change pas.
 - Accueil : les photos 2 et 3 de la scène se chargent au premier défilement (530 Ko au départ avant, 259 Ko après). Si l'une manque, la précédente reste affichée.
 
+## Barre et menu refaits le 23/12/2026 (demande d'Abdel, écart avec la maquette)
+- La barre du haut reste visible partout. Son fond apparaît dès qu'on descend (`colle` sur `<html>`, 24 px). Hauteur : `--barre`.
+- Téléphone : bouton « Menu » à deux traits, menu plein écran avec photo de la salle, horaires, téléphone, réservation. La photo ne se charge qu'à l'ouverture et disparaît sur les écrans très bas.
+- Ordinateur : les liens restent dans la barre. « Réserver » passe dans la barre et remplace le bouton flottant.
+- « Infos pratiques » devient « Infos et contact » dans le menu.
+- La grande scène de l'accueil tient compte de la barre (`G.hb` dans `source/app.js`).
+
 ## Contrôles du 23/12/2026
 - Intensités `sobre`, `expressif` et `aucun` générées et testées en 390 et 1440 : aucune erreur, aucun débordement.
 - Tests faits sous Chromium. Safari et Firefox ne sont pas testés.

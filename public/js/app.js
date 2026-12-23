@@ -14,10 +14,11 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) 
 const menu = $('.menu'), ouvrir = $('.menu-ouvrir');
 if (menu && menu.showModal) {
   ouvrir.setAttribute('role', 'button'); ouvrir.setAttribute('aria-haspopup', 'dialog');
-  const ouvre = e => { e.preventDefault(); menu.showModal(); root.style.overflow = 'hidden'; go(menu, [{ opacity: 0 }, { opacity: 1 }], { duration: nb('--d-barre'), easing: 'ease-out' }); };
+  const ouvre = e => { e.preventDefault(); menu.showModal(); root.style.overflow = 'hidden'; go(menu, [{ opacity: 0 }, { opacity: 1 }], { duration: nb('--d-barre'), easing: 'ease-out' }); go($('nav', menu), [{ transform: 'translateY(28px)' }, { transform: 'none' }], { duration: nb('--d-page') * .6, easing: OUT }); go($('.vue img', menu), [{ transform: `scale(${1 + nb('--m-photo-zoom')})` }, { transform: 'none' }], { duration: nb('--d-page'), easing: OUT }); };
+  const fermer = () => { const f = go(menu, [{ opacity: 1 }, { opacity: 0 }], { duration: nb('--d-filtre-sortie'), easing: 'ease-in', fill: 'forwards' }); if (!f) return menu.close(); f.onfinish = () => { menu.close(); f.cancel(); }; };
   ouvrir.addEventListener('click', ouvre);
   ouvrir.addEventListener('keydown', e => { if (e.key === ' ') ouvre(e); });
-  $('.fermer', menu).addEventListener('click', () => menu.close());
+  $('.fermer', menu).addEventListener('click', fermer);
   menu.addEventListener('close', () => { root.style.overflow = ''; ouvrir.focus(); });
   matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
@@ -49,7 +50,7 @@ function mesure() {
   if (!hero) return;
   const vh = innerHeight, vw = root.clientWidth, fixe = vw >= 900 && bouge();
   if (strip) { strip.style.height = fixe ? (vh + tr.scrollWidth - vw) + 'px' : ''; if (!fixe) tr.style.transform = ''; }
-  G = { vh, vw, desk: vw >= 900, fixe };
+  G = { vh, vw, desk: vw >= 900, fixe, hb: $('.tete').offsetHeight };
   if (geste) { G.st = top0(geste); G.sl = geste.offsetHeight - vh; }
   if (strip) { G.sp = top0(strip); G.sd = tr.scrollWidth - vw; }
   if (room) { G.room = top0(room); G.roomH = room.offsetHeight; }
@@ -57,9 +58,9 @@ function mesure() {
 }
 const voir = (el, o) => { el.style.opacity = o; el.style.visibility = o < .004 ? 'hidden' : 'visible'; };
 function scene(y) {
-  const p = clamp((y - G.st) / G.sl), { vw, vh, desk } = G, a = ss(.05, .2, p), b = ss(.76, .92, p);
+  const p = clamp((y - G.st) / G.sl), { vw, vh, desk, hb } = G, a = ss(.05, .2, p), b = ss(.76, .92, p);
   /* fenêtre : petite, puis grande, puis plein écran */
-  const r0 = desk ? [vw * .56, vh * .17, vw * .27, vh * .66] : [vw * .18, vh * .36, vw * .64, vh * .44], r1 = desk ? [vw * .38, 20, vw * .62 - 20, vh - 40] : [12, 12, vw - 24, vh * .60], r2 = [0, 0, vw, vh];
+  const r0 = desk ? [vw * .56, vh * .17, vw * .27, vh * .66] : [vw * .18, vh * .36, vw * .64, vh * .44], r1 = desk ? [vw * .38, hb + 12, vw * .62 - 20, vh - hb - 32] : [12, hb + 8, vw - 24, vh * .60 - hb + 4], r2 = [0, 0, vw, vh];
   const r = r0.map((v, i) => mix(mix(v, r1[i], a), r2[i], b)), sx = r[2] / vw, sy = r[3] / vh;
   win.style.transform = `translate(${r[0].toFixed(2)}px,${r[1].toFixed(2)}px) scale(${sx.toFixed(5)},${sy.toFixed(5)})`;
   inv.style.transform = `scale(${(1 / sx).toFixed(5)},${(1 / sy).toFixed(5)})`;
@@ -85,6 +86,7 @@ function dessine(y) {
 function boucle() { raf = 0; const y = scrollY, d = y - cur; cur = Math.abs(d) < .4 || Math.abs(d) > innerHeight * 2.5 ? y : cur + d * .14; if (!bouge()) return; if (hero) dessine(cur); if (cur !== y) raf = requestAnimationFrame(boucle); }
 const relance = () => { if (!raf) raf = requestAnimationFrame(boucle); };
 function dock() {
+  root.classList.toggle('colle', scrollY > 24); /* fond de la barre du haut */
   if (!dockEl) return;
   const fige = G && geste && bouge() && scrollY > G.st + G.sl * .9 && scrollY < G.st + G.sl + G.vh * .5;
   dockEl.classList.toggle('in', (!hero || scrollY > innerHeight * .6) && !fige);

@@ -154,7 +154,7 @@ def adresse(br=False):
 
 
 RES = '<a class="btn" href="/reserver">Réserver une table</a>'
-NAV = [('/', 'Accueil', 'Accueil'), ('/carte', 'La carte', 'La carte'), ('/lieu', 'Le lieu', 'Le lieu et l\'équipe'), ('/infos', 'Infos pratiques', 'Infos pratiques')]
+NAV = [('/', 'Accueil', 'Accueil'), ('/carte', 'La carte', 'La carte'), ('/lieu', 'Le lieu', 'Le lieu et l\'équipe'), ('/infos', 'Infos et contact', 'Infos et contact')]
 
 
 # ---------- pages ----------
@@ -307,9 +307,10 @@ def erreur404():
 
 def tete(chemin):
     liens = lambda k: ''.join(f'<a href="{n[0]}"{" aria-current=page" if n[0] == chemin else ""}>{t(n[k])}</a>' for n in NAV)
+    reserver = '' if chemin == '/reserver' else '<a class="btn reserver" href="/reserver">Réserver</a>'
     return f'''<a class="evite" href="#contenu">Aller au contenu</a>
-<header class="tete"><a class="logo" translate="no" href="/">{t(SITE["nom"])}</a><nav class="nav" aria-label="Pages">{liens(1)}</nav><a class="menu-ouvrir" href="#plan">Menu</a></header>
-<dialog class="menu" aria-label="Menu"><div class="haut"><span class="logo" translate="no">{t(SITE["nom"])}</span><button type="button" class="fermer">Fermer</button></div><nav aria-label="Menu principal">{liens(2)}</nav><div class="bas"><p>{t(SITE["horaires"]["resume"])}<br>{tel()}</p>{RES}</div></dialog>'''
+<header class="tete"><a class="logo" translate="no" href="/">{t(SITE["nom"])}</a><nav class="nav" aria-label="Pages">{liens(1)}</nav>{reserver}<a class="pastille menu-ouvrir" href="#plan">Menu<i aria-hidden="true"></i></a></header>
+<dialog class="menu" aria-label="Menu"><div class="haut"><span class="logo" translate="no">{t(SITE["nom"])}</span><button type="button" class="pastille fermer">Fermer<i aria-hidden="true"></i></button></div><nav aria-label="Menu principal">{liens(2)}</nav><div class="vue">{img("salle", "100vw")}</div><div class="bas"><p>{t(SITE["horaires"]["resume"])}<br>{tel()}</p>{RES}</div></dialog>'''
 
 
 def pied():
