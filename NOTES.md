@@ -39,6 +39,7 @@ Choix : **le v6 fait foi** pour couleurs, polices, thèmes, plats, textes et mou
 - Cloudflare retire tout seul `.html` des adresses : les liens sont écrits sans.
 - `_headers` : quand deux règles visent le même en-tête, les valeurs sont collées avec une virgule. D'où un `Cache-Control` par dossier seulement.
 - `404.html` à la racine : sans lui, Cloudflare renverrait l'accueil pour toute adresse inconnue.
+- Mise en ligne réelle : Cloudflare Workers (fichiers statiques), comme les autres sites. Réglage dans `wrangler.jsonc`, publication à chaque `git push`.
 - À vérifier après la première mise en ligne : `/index.html` doit mener à `/`.
 
 ### Affichage dans le portfolio (iframe)
