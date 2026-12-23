@@ -434,7 +434,7 @@ def entetes(pages):
             empreintes.add("'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'")
     e = SITE['reservation']['endpoint']
     o = (' ' + '{0.scheme}://{0.netloc}'.format(urlparse(e))) if e else ''
-    csp = '; '.join(["default-src 'none'", "script-src 'self' " + ' '.join(sorted(empreintes)), "style-src 'self'", "img-src 'self'", "font-src 'self'", f"connect-src 'self'{o}", "form-action 'self'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'", "manifest-src 'self'", 'upgrade-insecure-requests'])
+    csp = '; '.join(["default-src 'none'", "script-src 'self' " + ' '.join(sorted(empreintes)), "style-src 'self'", "img-src 'self'", "font-src 'self'", f"connect-src 'self'{o}", "form-action 'self'", "base-uri 'none'", f"frame-ancestors {SITE.get('cadreAutorise') or chr(39) + 'none' + chr(39)}", "object-src 'none'", "manifest-src 'self'", 'upgrade-insecure-requests'])
     robots = '' if SITE['indexation'] else '\n  X-Robots-Tag: noindex'
     return f'''# Généré par outils/build.py : ne pas modifier à la main.
 /*

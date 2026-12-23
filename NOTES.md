@@ -41,10 +41,9 @@ Choix : **le v6 fait foi** pour couleurs, polices, thèmes, plats, textes et mou
 - `404.html` à la racine : sans lui, Cloudflare renverrait l'accueil pour toute adresse inconnue.
 - À vérifier après la première mise en ligne : `/index.html` doit mener à `/`.
 
-### Plus tard : afficher ce site dans le portfolio (iframe)
-Aujourd'hui, personne ne peut l'afficher dans une fenêtre (`frame-ancestors 'none'`). Pour autoriser uniquement le portfolio, dans `outils/build.py`, fonction `entetes()`, remplacer
-`frame-ancestors 'none'` par `frame-ancestors https://abdelben.fr`
-puis régénérer. Ne pas ajouter `X-Frame-Options` : il bloquerait aussi le portfolio. Si le portfolio répond aussi sur `www`, ajouter cette adresse. Côté portfolio, sa propre CSP devra autoriser l'adresse de ce site dans `frame-src`.
+### Affichage dans le portfolio (iframe)
+`"cadreAutorise"` dans `site.js` : seul https://abdelben.fr peut afficher ce site dans une fenêtre (`frame-ancestors`). Vide = personne. Ne pas ajouter `X-Frame-Options` : il bloquerait aussi le portfolio.
+Adresse prévue : https://restaurant.abdelben.fr
 
 ## Contenu fictif
 Restaurant, adresse, chef, équipe, fournisseurs : inventés. Le téléphone 05 36 49 12 34 est dans une tranche réservée à la fiction. L'email finit par `.example`, qui ne peut pas exister.

@@ -16,7 +16,9 @@ const SITE = {
 
   // Adresse publique, sans barre finale. Exemple : "https://monsite.pages.dev"
   // Vide = pas d'adresse canonique, pas de plan de site.
-  "url": "",
+  "url": "https://restaurant.abdelben.fr",
+  // Seul site autorisé à afficher celui-ci dans une fenêtre (iframe). Vide = personne.
+  "cadreAutorise": "https://abdelben.fr",
   // false = demander à Google de ne pas afficher le site.
   "indexation": false,
 
