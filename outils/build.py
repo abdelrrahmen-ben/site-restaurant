@@ -107,7 +107,7 @@ def a(s):
 
 
 def en_ligne(s):
-    return re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2" rel="noopener">\1</a>', t(s))
+    return re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2" rel="noopener noreferrer">\1</a>', t(s))
 
 
 def md(nom):
@@ -307,16 +307,16 @@ def erreur404():
 def tete(chemin):
     liens = lambda k: ''.join(f'<a href="{n[0]}"{" aria-current=page" if n[0] == chemin else ""}>{t(n[k])}</a>' for n in NAV)
     return f'''<a class="evite" href="#contenu">Aller au contenu</a>
-<header class="tete"><a class="logo" href="/">{t(SITE["nom"])}</a><nav class="nav" aria-label="Pages">{liens(1)}</nav><a class="menu-ouvrir" href="#plan">Menu</a></header>
-<dialog class="menu" aria-label="Menu"><div class="haut"><span class="logo">{t(SITE["nom"])}</span><button type="button" class="fermer">Fermer</button></div><nav aria-label="Menu principal">{liens(2)}</nav><div class="bas"><p>{t(SITE["horaires"]["resume"])}<br>{tel()}</p>{RES}</div></dialog>'''
+<header class="tete"><a class="logo" translate="no" href="/">{t(SITE["nom"])}</a><nav class="nav" aria-label="Pages">{liens(1)}</nav><a class="menu-ouvrir" href="#plan">Menu</a></header>
+<dialog class="menu" aria-label="Menu"><div class="haut"><span class="logo" translate="no">{t(SITE["nom"])}</span><button type="button" class="fermer">Fermer</button></div><nav aria-label="Menu principal">{liens(2)}</nav><div class="bas"><p>{t(SITE["horaires"]["resume"])}<br>{tel()}</p>{RES}</div></dialog>'''
 
 
 def pied():
-    credits = ''.join(f'<li><a href="{f["credit"]["lien"]}" target="_blank" rel="noopener">{t(f["credit"]["titre"])}</a>, {t(f["credit"]["auteur"])}</li>' for f in IMAGES.values() if f.get('credit'))
+    credits = ''.join(f'<li><a href="{f["credit"]["lien"]}" target="_blank" rel="noopener noreferrer">{t(f["credit"]["titre"])}</a>, {t(f["credit"]["auteur"])}</li>' for f in IMAGES.values() if f.get('credit'))
     credits = f'<details><summary>Crédits photo</summary><ul>{credits}</ul></details>' if credits else ''
     demo = f'<p>{t("Photos d’illustration Unsplash.")} <strong>{t(SITE["mentionDemo"])}</strong></p>' if SITE['demonstration'] else ''
     pages = ''.join(f'<a href="{h}">{t(n)}</a>' for h, n in [('/carte', 'La carte'), ('/lieu', 'Le lieu et l\'équipe'), ('/reserver', 'Réserver'), ('/infos', 'Contact')])
-    return f'''<footer class="pied sombre" id="plan"><div class="cols"><div><a class="logo" href="/">{t(SITE["nom"])}</a><p>{adresse()}<br>{tel()}</p></div>
+    return f'''<footer class="pied sombre" id="plan"><div class="cols"><div><a class="logo" translate="no" href="/">{t(SITE["nom"])}</a><p>{adresse()}<br>{tel()}</p></div>
 <div><p>{t(SITE["horaires"]["resume"])}<br>{t("Prix TTC, service compris.")}</p><nav class="legaux" aria-label="Pied de page">{pages}<a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></nav></div>
 <div><p><strong>{t(ALCOOL)}</strong></p><p>{t("Médiateur de la consommation :")} {t(SITE["mediateur"])}</p></div></div>
 <div class="fin-pied">{credits}{demo}</div></footer>'''
@@ -441,7 +441,7 @@ def entetes(pages):
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=63072000
 
 /css/*
   Cache-Control: public, max-age=31536000, immutable

@@ -24,6 +24,11 @@ Choix : **le v6 fait foi** pour couleurs, polices, thèmes, plats, textes et mou
 - Mouvement réduit, sans JavaScript, ou script en panne : la scène devient une section normale, tout est lisible.
 - Passage de page : `@view-transition`. Sans prise en charge par le navigateur, la page change normalement.
 
+## Contrôles du 23/12/2026
+- Intensités `sobre`, `expressif` et `aucun` générées et testées en 390 et 1440 : aucune erreur, aucun débordement.
+- Tests faits sous Chromium. Safari et Firefox ne sont pas testés.
+- L'outil de contraste signale l'en-tête clair de l'accueil : faux positif, il ne voit pas la photo sombre dessous.
+
 ## Hébergement (documentation Cloudflare Pages lue le 23/12/2026)
 - Cloudflare retire tout seul `.html` des adresses : les liens sont écrits sans.
 - `_headers` : quand deux règles visent le même en-tête, les valeurs sont collées avec une virgule. D'où un `Cache-Control` par dossier seulement.
