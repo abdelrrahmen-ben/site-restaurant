@@ -1,0 +1,20 @@
+{
+  "rubriques": [
+    { "id": "e", "nom": "Entrées" },
+    { "id": "p", "nom": "Plats" },
+    { "id": "d", "nom": "Desserts" }
+  ],
+  "origineViandes": "Origine des viandes : canard, veau et agneau de France (information fictive).",
+  "plats": [
+    { "id": "huitres", "rubrique": "e", "nom": "Huîtres du Bassin", "prix": 19, "description": "Sur glace, citron, échalote au vinaigre.", "detail": "Six huîtres creuses, ouvertes à la commande. Elles arrivent sur leur lit d'algues.", "allergenes": ["mollusques", "sulfites"], "vegetarien": false, "image": "huitres" },
+    { "id": "ris", "rubrique": "e", "nom": "Ris de veau doré", "prix": 24, "description": "Jeunes pousses, tuile aux algues.", "detail": "Doré au beurre, servi tiède. Les pousses sont posées à la pince au dernier moment.", "allergenes": ["lait", "gluten"], "vegetarien": false, "image": "ris" },
+    { "id": "carottes", "rubrique": "e", "nom": "Carottes rôties à l'orange", "prix": 16, "description": "Amandes, graines noires, fanes.", "detail": "Trois variétés de carottes, rôties entières. Rien ne part : les fanes finissent dans l'assiette.", "allergenes": ["fruits à coque", "sésame"], "vegetarien": true, "image": "carottes" },
+    { "id": "canard", "rubrique": "p", "nom": "Canard rôti, pomme fondante", "prix": 34, "description": "Croûte de poivre et de graines, jus versé à table.", "detail": "Cuit sur la peau, puis reposé dix minutes. Le jus est versé devant vous.", "allergenes": ["lait", "céleri", "moutarde"], "vegetarien": false, "image": "canard" },
+    { "id": "lieu", "rubrique": "p", "nom": "Lieu jaune, crème d'herbes", "prix": 31, "description": "Peau croustillante, moules, oseille.", "detail": "Pêché à la ligne. Rôti d'un seul côté pour garder la chair nacrée.", "allergenes": ["poisson", "lait", "mollusques"], "vegetarien": false, "image": "lieu" },
+    { "id": "agneau", "rubrique": "p", "nom": "Carré d'agneau, aubergine fumée", "prix": 36, "description": "Ail confit, petits légumes, jus court.", "detail": "L'aubergine passe entière dans la braise, puis on ne garde que la chair.", "allergenes": ["céleri"], "vegetarien": false, "image": "agneau" },
+    { "id": "risotto", "rubrique": "p", "nom": "Risotto aux champignons", "prix": 26, "description": "Bouillon de légumes, tuile au fromage.", "detail": "Champignons bruns et pleurotes. Le fromage est fait sans présure animale.", "allergenes": ["lait"], "vegetarien": true, "image": "risotto" },
+    { "id": "brulee", "rubrique": "d", "nom": "Crème brûlée", "prix": 13, "description": "Vanille, menthe, sucre brûlé au dernier moment.", "detail": "Prise au four à basse température, puis brûlée à la commande.", "allergenes": ["œufs", "lait"], "vegetarien": true, "image": "brulee" },
+    { "id": "tarte", "rubrique": "d", "nom": "Tarte à l'orange sanguine", "prix": 12, "description": "Meringue dorée à la flamme, pâte sablée.", "detail": "Les oranges arrivent en décembre et repartent en mars. La tarte aussi.", "allergenes": ["gluten", "œufs", "lait"], "vegetarien": true, "image": "tarte" },
+    { "id": "fondant", "rubrique": "d", "nom": "Fondant au chocolat", "prix": 14, "description": "Glace vanille, fruits rouges.", "detail": "Neuf minutes au four, cœur coulant. Les fruits de l'été sont gardés au froid.", "allergenes": ["œufs", "lait", "gluten"], "vegetarien": true, "image": "fondant" }
+  ]
+}

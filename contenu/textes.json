@@ -1,0 +1,99 @@
+{
+  "accueil": {
+    "title": "Maison Ravel, restaurant de saison à Bordeaux",
+    "description": "Cuisine de saison et feu de bois à Bordeaux. Menus de 49 € à 89 €, carte courte de dix plats. Du mardi au samedi, midi et soir.",
+    "titre": ["En {mois} :", "canard, huîtres", "et feu de bois."],
+    "intro": "{cuisine} à {ville}. Menus de {menu_min} à {menu_max}. Du mardi au samedi.",
+    "image": "canard",
+    "imagePositionTelephone": "56% 30%",
+    "imagePositionOrdinateur": "50% 26%",
+    "scene": {
+      "actif": true,
+      "nom": "Le dressage d'un plat, en trois instants",
+      "titre": ["Trois minutes", "avant votre table."],
+      "photos": [
+        { "image": "dressage1", "centreX": 0.461, "centreY": 0.737, "largeur": 0.865 },
+        { "image": "dressage2", "centreX": 0.485, "centreY": 0.739, "largeur": 0.865 },
+        { "image": "ris", "centreX": 0.457, "centreY": 0.7726, "largeur": 0.767 }
+      ],
+      "etapes": [
+        { "titre": "Les pousses se posent à la pince.", "texte": "Une par une, au dernier moment, pour qu'elles restent croquantes." },
+        { "titre": "La tuile sort du four.", "texte": "Farine et algues, deux minutes. Elle doit casser sous la fourchette." },
+        { "titre": "Le plat part dans la minute.", "texte": "Du passe à votre table, il y a douze pas." }
+      ],
+      "plat": "ris"
+    },
+    "phrase": "Vingt-huit couverts, une cuisine ouverte, dix plats. La carte change avec les arrivages, et chaque produit dit d'où il vient.",
+    "platVedette": "huitres",
+    "suite": { "titre": "Le reste de la carte", "lien": "Voir les dix plats", "plats": ["ris", "carottes", "lieu", "agneau", "risotto", "brulee", "tarte", "fondant"] },
+    "salle": "salle",
+    "four": { "image": "four", "titre": "Le four est allumé dès le matin", "texte": "Du bois de chêne, une braise lente. L'agneau, les carottes et les aubergines y passent avant d'arriver à table.", "lien": "Le lieu et l'équipe" },
+    "reserver": "Une table pour deux jeudi soir ?"
+  },
+  "carte": {
+    "title": "La carte et les menus, Maison Ravel à Bordeaux",
+    "description": "Menus 3, 5 et 7 services de 49 € à 89 €, dix plats à la carte, accords mets et vins. Prix TTC et allergènes indiqués pour chaque plat.",
+    "titre": "La carte {de_mois}",
+    "aideTactile": "Touchez un plat pour voir sa photo.",
+    "aideSouris": "Survolez un plat pour le voir, cliquez pour en savoir plus."
+  },
+  "reserver": {
+    "title": "Réserver une table, Maison Ravel à Bordeaux",
+    "description": "Demandez votre table en ligne, du mardi au samedi, midi et soir. Pour le jour même ou plus de 8 personnes, appelez le restaurant.",
+    "titre": "Réserver une table",
+    "appel": "Pour ce soir ou plus de {couverts_max} personnes, appelez le",
+    "image": "salle"
+  },
+  "lieu": {
+    "title": "Le lieu et l'équipe, Maison Ravel à Bordeaux",
+    "description": "Une ancienne remise, vingt-huit couverts, une cuisine ouverte et un four à bois. Le lieu et l'équipe de Maison Ravel, à Bordeaux.",
+    "titre": "Une ancienne remise, une cuisine sans porte",
+    "intro": "On entre par une rue pavée, à deux pas du fleuve. La salle est au rez-de-chaussée, la cuisine au fond. Entre les deux, rien : on voit cuire, on entend dresser, on sait quand son assiette arrive.",
+    "note": "Lieu, histoire, personnes et producteurs inventés pour cette démonstration.",
+    "image": "salle",
+    "chiffres": [
+      ["28", "couverts, pas un de plus"],
+      ["2", "services par jour, du mardi au samedi"],
+      ["10", "plats à la carte, revus chaque mois"],
+      ["Plain-pied", "entrée sans marche"]
+    ],
+    "blocs": [
+      { "image": "piliers", "forme": "haute", "titre": "La maison", "textes": ["Le bâtiment servait à ranger des charrettes, puis des vélos. En 2019, Camille Ravel l'a repris vide, avec un toit à refaire et quatre piliers en pierre blonde.", "Les piliers sont restés. Les tables ont été taillées dans le plancher de l'étage. Le soir, les lampes descendent bas et on s'entend parler."] },
+      { "image": "dressage1", "titre": "La cuisine", "textes": ["Quatre personnes, un seul passe, pas d'écran. La carte tient sur une page parce que tout est préparé le jour même.", "Vous pouvez demander une place face au passe : ce sont les deux meilleures chaises de la salle."], "lien": ["Voir la carte {de_mois}", "/carte"] },
+      { "image": "four", "sombre": true, "titre": "Le feu", "textes": ["Le four est allumé à neuf heures avec du chêne. À midi, il reste une braise calme : c'est le moment des viandes et des légumes entiers.", "Le soir, on cuit dans la chaleur qui reste."] },
+      { "image": "marche", "titre": "Les produits", "textes": ["Les légumes viennent de maraîchers installés à moins d'une heure. Les huîtres arrivent du Bassin deux fois par semaine, le poisson chaque matin de la criée.", "Quand un produit manque, le plat sort de la carte. On ne le remplace pas par un autre."] }
+    ],
+    "equipe": { "titre": "L'équipe", "personnes": [
+      { "nom": "Camille Ravel, en cuisine", "texte": "Dix ans dans des maisons de la côte avant d'ouvrir la sienne. Écrit la carte le dernier lundi du mois, au crayon." },
+      { "nom": "Noé Lartigue, en salle", "texte": "Prend les réservations, connaît les allergies de chacun et vous dira franchement quel plat choisir." }
+    ] },
+    "galerie": { "titre": "Ce qui sort de la cuisine", "images": [
+      ["huitres", "large"], ["ris", "haute"], ["carottes", "large"], ["canard", "haute"], ["agneau", "large"], ["risotto", "haute"], ["lieu", "large"], ["brulee", "large"], ["tarte", "haute"], ["fondant", "haute"]
+    ] },
+    "venir": { "titre": "Venir", "image": "rue" }
+  },
+  "infos": {
+    "title": "Infos pratiques et contact, Maison Ravel à Bordeaux",
+    "description": "Horaires, adresse, téléphone et accès de Maison Ravel à Bordeaux. Ouvert du mardi au samedi, midi et soir. Entrée de plain-pied.",
+    "titre": "Infos pratiques et contact",
+    "acces": "Tramway à quelques minutes à pied, parking public proche, arceaux à vélos devant la porte. Entrée de plain-pied.",
+    "accesNote": "(Exemples à remplacer.)",
+    "image": "rue"
+  },
+  "mentions": {
+    "title": "Mentions légales, Maison Ravel",
+    "description": "Éditeur, hébergeur, prix, allergènes, médiation et crédits photo du site de Maison Ravel.",
+    "titre": "Mentions légales"
+  },
+  "confidentialite": {
+    "title": "Confidentialité, Maison Ravel",
+    "description": "Quelles données la demande de réservation utilise, pourquoi, combien de temps, et comment exercer vos droits.",
+    "titre": "Confidentialité"
+  },
+  "erreur404": {
+    "title": "Page introuvable, Maison Ravel",
+    "description": "Cette page n'existe pas ou n'existe plus. Retrouvez la carte, les horaires et la réservation de Maison Ravel.",
+    "titre": "Cette page n'est pas à la carte",
+    "texte": "L'adresse est peut-être mal écrite, ou la page a changé de place."
+  }
+}

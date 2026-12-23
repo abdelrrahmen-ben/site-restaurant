@@ -1,0 +1,189 @@
+{
+  "canard": {
+    "fichier": "01-canard-roti.jpg",
+    "alt": "Un chef nappe un canard rôti, pomme fondante, casserole en cuivre à la main",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Canard nappé",
+      "auteur": "Urban Gyllström",
+      "lien": "https://unsplash.com/photos/MaWMfm-HCqQ"
+    },
+    "source": "https://images.unsplash.com/photo-1663530761401-15eefb544889?fm=jpg&q=88&w=2400"
+  },
+  "huitres": {
+    "fichier": "02-huitres.jpg",
+    "alt": "Huîtres ouvertes sur glace, algues et citron",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Huîtres",
+      "auteur": "Cathrine Skovly",
+      "lien": "https://unsplash.com/photos/PbbYN1Oaw78"
+    },
+    "source": "https://images.unsplash.com/photo-1715249792962-5359b4b17f21?fm=jpg&q=88&w=2400&rect=0.22,0.385,0.68,0.41"
+  },
+  "ris": {
+    "fichier": "03-ris-de-veau.jpg",
+    "alt": "Ris de veau doré, les dernières herbes",
+    "position": "50% 90%",
+    "credit": {
+      "titre": "Dressage, troisième photo",
+      "auteur": "Alfonso Betancourt",
+      "lien": "https://unsplash.com/photos/u3OOrE2jeHg"
+    },
+    "source": "https://images.unsplash.com/photo-1775497950035-38677f62bb3e?fm=jpg&q=88&w=2400"
+  },
+  "carottes": {
+    "fichier": "04-carottes-roties.jpg",
+    "alt": "Carottes rôties, quartiers d'orange et amandes dans une assiette creuse",
+    "position": "64% 50%",
+    "credit": {
+      "titre": "Carottes rôties",
+      "auteur": "Adam Jaime",
+      "lien": "https://unsplash.com/photos/oFljzK61O1s"
+    },
+    "source": "https://images.unsplash.com/photo-1470338950318-40320a722782?fm=jpg&q=88&w=2400"
+  },
+  "lieu": {
+    "fichier": "05-lieu-jaune.jpg",
+    "alt": "Lieu jaune rôti, sauce versée à la cuillère",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Poisson",
+      "auteur": "Nima Naseri",
+      "lien": "https://unsplash.com/photos/RAUGKcReU8A"
+    },
+    "source": "https://images.unsplash.com/photo-1676471926534-d5c9771909fa?fm=jpg&q=88&w=2400"
+  },
+  "agneau": {
+    "fichier": "06-carre-agneau.jpg",
+    "alt": "Carré d'agneau, jus court et purée d'aubergine fumée",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Carré d’agneau",
+      "auteur": "Hans Westbeek",
+      "lien": "https://unsplash.com/photos/449qWYYxEdo"
+    },
+    "source": "https://images.unsplash.com/photo-1761983723667-99c7fd98af53?fm=jpg&q=88&w=2400"
+  },
+  "risotto": {
+    "fichier": "07-risotto.jpg",
+    "alt": "Risotto aux champignons, tuile croustillante, assiette rayée",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Risotto",
+      "auteur": "Max Griss",
+      "lien": "https://unsplash.com/photos/D9fAmtjC284"
+    },
+    "source": "https://images.unsplash.com/photo-1609770424775-39ec362f2d94?fm=jpg&q=88&w=2400"
+  },
+  "brulee": {
+    "fichier": "08-creme-brulee.jpg",
+    "alt": "Crème brûlée, menthe et framboise",
+    "position": "60% 50%",
+    "credit": {
+      "titre": "Crème brûlée",
+      "auteur": "Orkun Orcan",
+      "lien": "https://unsplash.com/photos/xQFLBRdch_k"
+    },
+    "source": "https://images.unsplash.com/photo-1676300184943-09b2a08319a3?fm=jpg&q=88&w=2400"
+  },
+  "tarte": {
+    "fichier": "09-tarte-orange-sanguine.jpg",
+    "alt": "Tarte meringuée à l'orange sanguine, une part coupée",
+    "position": "50% 62%",
+    "credit": {
+      "titre": "Tarte meringuée",
+      "auteur": "Alex Lvrs",
+      "lien": "https://unsplash.com/photos/aX_ljOOyWJY"
+    },
+    "source": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?fm=jpg&q=88&w=2400"
+  },
+  "fondant": {
+    "fichier": "10-fondant-chocolat.jpg",
+    "alt": "Fondant au chocolat coulant, glace vanille et fruits rouges",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Fondant au chocolat",
+      "auteur": "Agatha Landau",
+      "lien": "https://unsplash.com/photos/bq32j7wPwXY"
+    },
+    "source": "https://images.unsplash.com/photo-1655207516975-3ee76ee33324?fm=jpg&q=88&w=2400"
+  },
+  "dressage1": {
+    "fichier": "11-dressage-1.jpg",
+    "alt": "Le chef approche les jeunes pousses à la pince",
+    "position": "50% 80%",
+    "credit": {
+      "titre": "Dressage, première photo",
+      "auteur": "Alfonso Betancourt",
+      "lien": "https://unsplash.com/photos/Bq44jpoeFf4"
+    },
+    "source": "https://images.unsplash.com/photo-1775497950071-965cf9e20b2f?fm=jpg&q=88&w=2400"
+  },
+  "dressage2": {
+    "fichier": "12-dressage-2.jpg",
+    "alt": "Il les pose une à une",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Dressage, deuxième photo",
+      "auteur": "Alfonso Betancourt",
+      "lien": "https://unsplash.com/photos/q4nWGwVM2Vk"
+    },
+    "source": "https://images.unsplash.com/photo-1775513153018-0c7ac7899751?fm=jpg&q=88&w=2400"
+  },
+  "salle": {
+    "fichier": "13-salle.jpg",
+    "alt": "Une table en bois dressée, verres à eau et bougies, dans la salle le soir",
+    "position": "50% 66%",
+    "credit": {
+      "titre": "Salle",
+      "auteur": "Miguel Joya",
+      "lien": "https://unsplash.com/photos/GJzCc1IfP5g"
+    },
+    "source": "https://images.unsplash.com/photo-1712630514718-3830cc6c0d0a?fm=jpg&q=88&w=2400"
+  },
+  "piliers": {
+    "fichier": "14-piliers-de-pierre.jpg",
+    "alt": "Piliers de pierre blonde éclairés par le soleil du soir",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Piliers de pierre",
+      "auteur": "Oliver Guhr",
+      "lien": "https://unsplash.com/photos/EjHiN2KxTO4"
+    },
+    "source": "https://images.unsplash.com/photo-1709548145082-04d0cde481d4?fm=jpg&q=88&w=2400&rect=0.68,0.08,0.32,0.90"
+  },
+  "four": {
+    "fichier": "15-four-a-bois.jpg",
+    "alt": "Des bûches brûlent dans le four",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Four à bois",
+      "auteur": "Ambitious Studio, Rick Barrett",
+      "lien": "https://unsplash.com/photos/4GNyMaoOV8c"
+    },
+    "source": "https://images.unsplash.com/photo-1706011465964-7a226eea129a?fm=jpg&q=88&w=2400"
+  },
+  "marche": {
+    "fichier": "16-marche.jpg",
+    "alt": "Poireaux et carottes sur un étal",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Marché",
+      "auteur": "Peter Wendt",
+      "lien": "https://unsplash.com/photos/-r5KSMkyoSc"
+    },
+    "source": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?fm=jpg&q=88&w=2400&rect=0.05,0.28,0.93,0.60"
+  },
+  "rue": {
+    "fichier": "17-rue-de-bordeaux.jpg",
+    "alt": "Une rue pavée de Bordeaux au soleil couchant",
+    "position": "50% 50%",
+    "credit": {
+      "titre": "Rue de Bordeaux",
+      "auteur": "Josef Kali",
+      "lien": "https://unsplash.com/photos/BpqrHGSvzVo"
+    },
+    "source": "https://images.unsplash.com/photo-1744579798107-f2d34a22fb13?fm=jpg&q=88&w=2400&rect=0,0.10,0.54,0.72"
+  }
+}

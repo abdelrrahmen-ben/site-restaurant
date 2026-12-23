@@ -1,0 +1,9 @@
+.DS_Store
+maquette site/
+captures/
+photos/
+outils/.venv/
+outils/__pycache__/
+.env*
+.wrangler/
+SECURITE-CONFORMITE.md

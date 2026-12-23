@@ -1,0 +1,11 @@
+{
+  "menus": [
+    { "nom": "3 services", "prix": 49, "description": "Carottes rôties, lieu jaune ou risotto, tarte à l'orange sanguine.", "accord": 24 },
+    { "nom": "5 services", "prix": 69, "description": "Huîtres, carottes rôties, lieu jaune, canard, crème brûlée.", "accord": 38 },
+    { "nom": "7 services", "prix": 89, "description": "Huîtres, carottes, ris de veau, lieu jaune, agneau, tarte, fondant. Pour toute la table.", "accord": 52 }
+  ],
+  "accords": {
+    "titre": "Accords mets et vins",
+    "texte": "Un verre choisi pour chaque service, surtout en Bordelais et dans le Sud-Ouest. Une version sans alcool est servie au même prix : jus, infusions froides, verjus."
+  }
+}

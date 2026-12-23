@@ -1,0 +1,11 @@
+{
+  "titre": "Boissons",
+  "boissons": [
+    { "nom": "Verre de blanc sec, Entre-deux-Mers", "detail": "12 cl", "prix": 7, "allergenes": ["sulfites"] },
+    { "nom": "Verre de rouge, Graves", "detail": "12 cl", "prix": 9, "allergenes": ["sulfites"] },
+    { "nom": "Verre de liquoreux, Sainte-Croix-du-Mont", "detail": "8 cl", "prix": 10, "allergenes": ["sulfites"] },
+    { "nom": "Jus de raisin d'un vignoble voisin", "detail": "25 cl", "prix": 5, "allergenes": [] },
+    { "nom": "Infusion ou café", "detail": "", "prix": 4, "allergenes": [] },
+    { "nom": "Eau filtrée, à volonté", "detail": "", "prix": 0, "allergenes": [] }
+  ]
+}

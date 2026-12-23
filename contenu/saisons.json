@@ -1,0 +1,11 @@
+{
+  "titre": "Ce qui arrive en ce moment",
+  "produits": [
+    { "nom": "Huîtres du Bassin", "mois": [1, 2, 3, 4, 9, 10, 11, 12] },
+    { "nom": "Orange sanguine", "mois": [1, 2, 3, 12] },
+    { "nom": "Carotte de sable", "mois": [1, 2, 3, 9, 10, 11, 12] },
+    { "nom": "Champignons", "mois": [1, 9, 10, 11, 12] },
+    { "nom": "Poireau", "mois": [1, 2, 3, 4, 9, 10, 11, 12] },
+    { "nom": "Asperge de Blaye", "mois": [4, 5, 6] }
+  ]
+}
